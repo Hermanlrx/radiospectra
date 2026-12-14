@@ -5,24 +5,26 @@ from ndcube import NDCube
 __all__ = ["SpectrogramCube"]
 
 
-class SpectrogramCube(NDCube):
+class SpectrogramCube(NonUniformImagePlotMixin, PcolormeshPlotMixin, NDCube):
     """
-    Base spectrogram class backed by `ndcube.NDCube`
+    Base spectrogram class backed by `ndcube.NDCube`.
 
-    Attributes
+    Parameters
     ----------
-    meta : `dict-like`
-        Metadata for the spectrogram.
     data : `numpy.ndarray`
-        The spectrogram data itself is a 2D array.
+        2D spectrogram array.
+    wcs : `astropy.wcs.wcsapi`
+        Some WCS
+    meta : `dict-like`, optional
+        Metadata for the spectrogram.
     """
-
-    _registry = {}
-
-    def __init_subclass__(cls, **kwargs):
-        super().__init_subclass__(**kwargs)
-        if hasattr(cls, "is_datasource_for"):
-            cls._registry[cls] = cls.is_datasource_for
-
     def __init__(self, data, wcs, meta=None, **kwargs):
         super().__init__(data, wcs=wcs, meta=meta, **kwargs)
+
+    @property
+    def times(self):
+        return self.axis_world_coords("time")[0]
+
+    @property
+    def frequencies(self):
+        return self.axis_world_coords("em.freq")[0]
