@@ -1,12 +1,12 @@
 import astropy.units as u
 from astropy.coordinates.earth import EarthLocation
 
-from radiospectra.spectrogram.spectrogrambase import GenericSpectrogram
+from radiospectra.spectrogram.spectrogrambase import SpectrogramCube
 
 __all__ = ["CALISTOSpectrogram"]
 
 
-class CALISTOSpectrogram(GenericSpectrogram):
+class CALISTOSpectrogram(SpectrogramCube):
     """
     CALISTO Spectrogram from the e-CALISTO network.
 
